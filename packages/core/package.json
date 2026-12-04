@@ -1,0 +1,15 @@
+{
+  "name": "@trustcompute/core",
+  "version": "1.0.0",
+  "description": "Privacy-first compute-to-data library: registry, deterministic permissions, consent, approvals, negotiation, local execution, output privacy validation, hash-chained audit and signed trust receipts.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": ["src"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}

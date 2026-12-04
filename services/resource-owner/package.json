@@ -1,0 +1,18 @@
+{
+  "name": "@trustcompute/resource-owner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Resource owner service: keeps private data and consent local, runs allowlisted algorithms, validates outputs, signs receipts.",
+  "type": "module",
+  "main": "src/service.js",
+  "scripts": {
+    "dev": "node --watch-path=src --watch-path=workspaces src/server.js",
+    "dev:finance": "OWNER_WORKSPACE=finance node --watch-path=src --watch-path=workspaces src/server.js",
+    "start": "node src/server.js",
+    "seed": "node workspaces/healthcare/seed.js"
+  },
+  "dependencies": {
+    "@trustcompute/core": "*",
+    "express": "^5.3.0"
+  }
+}

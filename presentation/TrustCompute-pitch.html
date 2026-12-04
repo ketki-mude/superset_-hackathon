@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustCompute: Hackathon Pitch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* TrustCompute deck: deep teal + mint, Space Grotesk headings, Inter text */
+:root {
+  --ink: #0f1e1d;
+  --paper: #f5f7f4;
+  --mist: #e6eeeb;
+  --teal: #0f7a73;
+  --mint: #6fd3c7;
+  --body: #3d4a49;
+  --body-dark: #b9ccc9;
+  --line: #c9d6d2;
+  --line-dark: #2c4442;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: var(--body); }
+section { padding: 128px; background: var(--paper); box-sizing: border-box; display: flex; flex-direction: column; }
+section.dark { background: var(--ink); color: var(--body-dark); }
+section.mist { background: var(--mist); }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: var(--ink); margin: 0; }
+.dark h1, .dark h2, .dark h3 { color: var(--paper); }
+h1 { font-size: 88px; line-height: 1.05; font-weight: 700; }
+h2 { font-size: 64px; line-height: 1.1; font-weight: 700; }
+h3 { font-size: 36px; line-height: 1.2; font-weight: 600; }
+p { font-size: 30px; line-height: 1.4; margin: 0; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin: 0 0 24px; }
+.dark .eyebrow { color: var(--mint); }
+.lead { font-size: 32px; color: var(--body); margin-top: 20px; max-width: 1400px; }
+.dark .lead { color: var(--body-dark); }
+.small { font-size: 24px; }
+
+/* Slide 1: problem cards */
+.pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: auto; }
+.pcard { border-top: 4px solid var(--mint); padding: 28px 0 0; display: flex; flex-direction: column; gap: 12px; }
+.pnum { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; color: var(--mint); }
+.ptext { font-size: 28px; line-height: 1.4; color: var(--body-dark); }
+
+/* Slide 2: three-part diagram */
+.flowrow { display: flex; align-items: stretch; gap: 0; margin-top: 40px; }
+.party { flex: 1; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+.party-owner { background: #dcefeb; border: 2px solid #9ccfc7; }
+.party-core { background: var(--ink); }
+.party-client { background: #e6e8f7; border: 2px solid #b9bfea; }
+.party-kicker { font-size: 24px; font-weight: 600; color: var(--teal); }
+.party-core .party-kicker { color: var(--mint); }
+.party-client .party-kicker { color: #3b3fa8; }
+.party-core h3 { color: var(--paper); }
+.plist { margin: 0; padding-left: 30px; font-size: 26px; line-height: 1.45; color: var(--body); }
+.party-core .plist { color: var(--body-dark); }
+.link { width: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.link-label { font-size: 24px; line-height: 1.25; text-align: center; color: var(--body); }
+.link-arrow { width: 110px; height: 44px; background: var(--teal); }
+.tagline { margin-top: auto; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 600; color: var(--teal); }
+
+/* Slide 3: steps and negotiation */
+.steps { display: flex; gap: 14px; margin-top: 40px; }
+.step { flex: 1; background: var(--paper); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.step-n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700; color: var(--teal); }
+.step-t { font-size: 26px; line-height: 1.25; font-weight: 600; color: var(--ink); }
+.twocol { display: flex; gap: 48px; margin-top: 48px; flex: 1; }
+.negot { flex: 1.05; display: flex; flex-direction: column; gap: 10px; }
+.nrow { display: flex; gap: 20px; align-items: center; background: var(--paper); border-radius: 14px; padding: 12px 20px; }
+.nrow-tag { font-size: 24px; font-weight: 600; color: var(--paper); background: var(--teal); border-radius: 8px; padding: 4px 12px; min-width: 150px; text-align: center; }
+.nrow-tag-no { background: #a8322c; }
+.nrow-text { font-size: 26px; line-height: 1.35; color: var(--ink); }
+.codecard { flex: 0.95; background: var(--ink); border-radius: 18px; padding: 28px 32px; display: flex; flex-direction: column; gap: 4px; }
+.code-label { font-size: 24px; font-weight: 600; color: var(--mint); margin-bottom: 12px; }
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.55; color: #e4efec; }
+.code-dim { color: #8fb3ad; }
+
+/* Slide 4: industries and business */
+.appcols { display: flex; gap: 56px; margin-top: 48px; flex: 1; }
+.industries { flex: 1.35; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px; align-content: start; }
+.ind { border-left: 4px solid var(--line); padding: 4px 0 4px 20px; display: flex; flex-direction: column; gap: 4px; }
+.ind-live { border-left-color: var(--teal); }
+.ind-name { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; font-weight: 600; color: var(--ink); }
+.ind-what { font-size: 24px; line-height: 1.35; color: var(--body); }
+.ind-flag { font-size: 24px; font-weight: 600; color: var(--teal); }
+.biz { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.bizbox { border-radius: 18px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.biz-now { background: #dcefeb; }
+.biz-next { background: var(--ink); }
+.biz-next h3 { color: var(--paper); }
+.blist { margin: 0; padding-left: 30px; font-size: 26px; line-height: 1.45; color: var(--body); }
+.biz-next .blist { color: var(--body-dark); }
+.biznote { font-size: 24px; color: var(--teal); font-weight: 600; }
+
+/* Slide 5: trust */
+.trustcols { display: flex; gap: 56px; margin-top: 40px; flex: 1; }
+.trustleft { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.stats { display: flex; gap: 24px; }
+.stat { flex: 1; border-top: 4px solid var(--mint); padding-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+.stat-v { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1; color: var(--paper); }
+.stat-l { font-size: 24px; line-height: 1.3; color: var(--body-dark); }
+.areas { display: flex; flex-direction: column; gap: 14px; }
+.area { display: flex; gap: 18px; align-items: baseline; }
+.area-name { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 600; color: var(--mint); min-width: 250px; }
+.area-text { font-size: 24px; line-height: 1.35; color: var(--body-dark); }
+.shot { width: 760px; height: 594px; object-fit: contain; border-radius: 16px; background: var(--paper); }
+.closing { margin-top: 28px; display: flex; justify-content: space-between; align-items: baseline; }
+.closing-line { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--paper); }
+.closing-demo { font-size: 28px; font-weight: 600; color: var(--mint); }
+
+/* Motion: arrive staged, finished look is the plain rule */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.pcard, .party, .step, .nrow, .ind, .bizbox, .stat, .area { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+html, body { margin: 0; height: 100%; background: #0a1413; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: none; }
+#stage > section.active { display: flex; }
+#stage > section aside { display: none; }
+.link-arrow { background: none !important; position: relative; }
+.arrow-l::before, .arrow-r::before { content: ''; position: absolute; top: 15px; height: 14px; left: 18px; right: 18px; background: var(--teal); }
+.arrow-l::after, .arrow-r::after { content: ''; position: absolute; top: 0; border: 22px solid transparent; }
+.arrow-r::after { right: -26px; border-left: 26px solid var(--teal); }
+.arrow-l::after { left: -26px; border-right: 26px solid var(--teal); }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(15,30,29,.96); color: #e4efec; font: 18px/1.5 Inter, Arial, sans-serif; padding: 18px 28px; display: none; }
+#hud { position: fixed; right: 16px; bottom: 12px; color: #8fb3ad; font: 14px Inter, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="problem" class="dark" data-transition="fade">
+<p class="eyebrow">TrustCompute · super{set} hackathon · Track 2: Reliability in Privacy Agents</p>
+<h1>The data and algorithms that could answer the question already exist. Nobody can use them.</h1>
+<div class="pgrid">
+<div class="pcard" style="--i:1"><p class="pnum">01</p><h3>Privacy</h3><p class="ptext">Patient records and consent rules can’t leave the institution that holds them.</p></div>
+<div class="pcard" style="--i:2"><p class="pnum">02</p><h3>Ownership</h3><p class="ptext">Datasets and algorithms took years to build and are protected work.</p></div>
+<div class="pcard" style="--i:3"><p class="pnum">03</p><h3>Duplicated research</h3><p class="ptext">Teams rebuild methods that already exist, because they can’t find or reuse them.</p></div>
+<div class="pcard" style="--i:4"><p class="pnum">04</p><h3>Untrusted agents</h3><p class="ptext">Nobody will hand an autonomous AI agent raw patient records.</p></div>
+</div>
+<aside>A researcher at one hospital spent years collecting data on a thousand patients and building a validated algorithm for diabetes risk. A researcher at another hospital wants to answer the same question. Today they either start from scratch or begin months of data-sharing agreements, because the records can’t leave and the algorithm is protected work. And now we want AI agents to do research for us, but nobody will give an agent raw patient records. That’s the problem we solve.</aside>
+</section>
+
+<section id="solution" data-transition="fade">
+<p class="eyebrow">The solution</p>
+<h2>Move approved computation to the data, not the data to the computation.</h2>
+<p class="lead">TrustCompute is a reusable JavaScript library between resource owners and the people and agents who need answers.</p>
+<div class="flowrow">
+<div class="party party-owner" style="--i:1">
+<p class="party-kicker">Resource owner</p>
+<h3>Private environment</h3>
+<ul class="plist">
+<li>Data and consent never leave</li>
+<li>Runs only allowlisted algorithms</li>
+<li>Checks every output, signs a receipt</li>
+</ul>
+</div>
+<div class="link">
+<p class="link-label">scoped job</p>
+<div class="link-arrow arrow-l"></div>
+<div class="link-arrow arrow-r"></div>
+<p class="link-label">aggregates only, 0 records</p>
+</div>
+<div class="party party-core" style="--i:2">
+<p class="party-kicker">TrustCompute library</p>
+<h3>Deterministic trust layer</h3>
+<ul class="plist">
+<li>Metadata registry and discovery</li>
+<li>Permissions, consent, approvals</li>
+<li>Audit log and trust receipts</li>
+</ul>
+</div>
+<div class="link">
+<p class="link-label">tool calls</p>
+<div class="link-arrow arrow-l"></div>
+<div class="link-arrow arrow-r"></div>
+<p class="link-label">validated findings</p>
+</div>
+<div class="party party-client" style="--i:3">
+<p class="party-kicker">Client or AI agent</p>
+<h3>Research objective</h3>
+<ul class="plist">
+<li>Describes the question in plain words</li>
+<li>Agent picks tools and adapts</li>
+<li>Gets findings and a receipt</li>
+</ul>
+</div>
+</div>
+<p class="tagline">The LLM plans. The library protects. The computation happens where the data lives.</p>
+<aside>TrustCompute is not a data marketplace and not a place to upload data. It’s a library that sits between the owner of a resource and the client who needs an answer, often an AI agent. The owner keeps the data and the consent records in their own environment, and only algorithms they have approved can run there. Every result is checked before it leaves, and the owner’s node signs a receipt. The client, or their agent, describes an objective and gets validated findings. The LLM plans, the library protects, and the computation happens where the data lives.</aside>
+</section>
+
+<section id="how" class="mist" data-transition="fade">
+<p class="eyebrow">How it works</p>
+<h2>Six steps, enforced by the library</h2>
+<div class="steps" style="margin-top:28px">
+<div class="step" style="--i:1"><p class="step-n">1</p><p class="step-t">Discover research</p></div>
+<div class="step" style="--i:2"><p class="step-n">2</p><p class="step-t">Authorize the request</p></div>
+<div class="step" style="--i:3"><p class="step-n">3</p><p class="step-t">Validate consent</p></div>
+<div class="step" style="--i:4"><p class="step-n">4</p><p class="step-t">Compute where data lives</p></div>
+<div class="step" style="--i:5"><p class="step-n">5</p><p class="step-t">Validate the output</p></div>
+<div class="step" style="--i:6"><p class="step-n">6</p><p class="step-t">Sign a trust receipt</p></div>
+</div>
+<div class="twocol" style="margin-top:32px">
+<div class="negot">
+<h3>Intelligent access negotiation</h3>
+<div class="nrow" style="--i:2"><p class="nrow-tag">Agent asks</p><p class="nrow-text">“Download the patient dataset.”</p></div>
+<div class="nrow" style="--i:3"><p class="nrow-tag nrow-tag-no">Prohibited</p><p class="nrow-text">Policy: records never leave Aldermoor.</p></div>
+<div class="nrow" style="--i:4"><p class="nrow-tag">Adapts</p><p class="nrow-text">Run the existing algorithm in place.</p></div>
+<div class="nrow" style="--i:5"><p class="nrow-tag">Approved</p><p class="nrow-text">Owner approves; the agent resumes.</p></div>
+<div class="nrow" style="--i:6"><p class="nrow-tag">Result</p><p class="nrow-text">r = 0.379 · 759 records · 0 transferred</p></div>
+</div>
+<div class="codecard">
+<p class="code-label">The same call, from any JavaScript app</p>
+<p class="code">const job = await trust.compute({</p>
+<p class="code">&#160;&#160;clientId: 'client-kestrel',</p>
+<p class="code">&#160;&#160;resourceId: 'res-bmi-glucose',</p>
+<p class="code">&#160;&#160;algorithmId: 'bmi-glucose-correlation',</p>
+<p class="code">&#160;&#160;purpose: 'diabetes-research',</p>
+<p class="code">});</p>
+<p class="code code-dim">job.status   // awaiting_approval → completed</p>
+<p class="code code-dim">job.result   // validated aggregates only</p>
+<p class="code code-dim">job.receipt  // signed by the owner node</p>
+</div>
+</div>
+<aside>Every request goes through six steps, and the library enforces each one, not the model. Discover research from approved metadata. Authorize with a deterministic policy engine: the answer is authorized, approval required or prohibited. Validate consent for that exact purpose. Run the owner’s allowlisted algorithm where the data lives. Validate the output: no identifiers, no individual records, no groups smaller than ten. Then the owner’s node signs a receipt. Our differentiator is negotiation. When the agent asks to download the dataset, the library says prohibited, but it also says what is permitted. The agent adapts, requests approval to run the existing algorithm in place, pauses, and resumes by itself when the owner approves. The result: a correlation of 0.379 on 759 consented records, with zero records transferred. On the right is the actual library call.</aside>
+</section>
+
+<section id="applications" data-transition="fade">
+<p class="eyebrow">Applications and business potential</p>
+<h2>One library, every industry</h2>
+<div class="appcols">
+<div class="industries">
+<div class="ind ind-live" style="--i:1"><p class="ind-name">Healthcare</p><p class="ind-what">Reuse research algorithms without sharing patient records.</p><p class="ind-flag">Live in this demo</p></div>
+<div class="ind ind-live" style="--i:2"><p class="ind-name">Banking</p><p class="ind-what">Fraud analytics on confidential transactions.</p><p class="ind-flag">Running: second owner node</p></div>
+<div class="ind" style="--i:3"><p class="ind-name">Pharmaceutical research</p><p class="ind-what">Evaluate algorithms on authorized clinical data.</p></div>
+<div class="ind" style="--i:4"><p class="ind-name">Manufacturing</p><p class="ind-what">Predictive maintenance on proprietary machine data.</p></div>
+<div class="ind" style="--i:5"><p class="ind-name">Retail</p><p class="ind-what">Customer analytics without purchase histories.</p></div>
+<div class="ind" style="--i:6"><p class="ind-name">Scientific research</p><p class="ind-what">Reproduce studies across institutions.</p></div>
+<div class="ind" style="--i:7"><p class="ind-name">Enterprise collaboration</p><p class="ind-what">Let agents work with restricted internal resources.</p></div>
+</div>
+<div class="biz">
+<div class="bizbox biz-now" style="--i:2">
+<h3>Built today</h3>
+<ul class="blist">
+<li>Open-source JavaScript library</li>
+<li>Owner node and coordination service</li>
+<li>LLM tool layer for any agent</li>
+</ul>
+</div>
+<div class="bizbox biz-next" style="--i:3">
+<h3>Business model (future)</h3>
+<ul class="blist">
+<li>Enterprise governance and observability</li>
+<li>Managed compute infrastructure</li>
+<li>Pay-per-computation, algorithm licensing</li>
+<li>Prices set by resource owners</li>
+</ul>
+</div>
+<p class="biznote">Owners keep their data. We never collect or resell it.</p>
+</div>
+</div>
+<aside>Healthcare is our first demonstration, not our limit. Nothing in the library knows about medicine: it knows about resources, purposes, consent, algorithms and outputs. To prove it, a second owner node runs a bank’s card-fraud data on the same library, with no code changes. The same pattern fits pharmaceutical trials, manufacturing telemetry, retail analytics, cross-institution science and enterprise agents. What’s built today is the open-source library, the owner and coordination services, and the tool layer for agents. The business model is future work: enterprise governance and observability, managed compute, pay-per-computation and algorithm licensing, with prices set by the owners. We never collect or resell data.</aside>
+</section>
+
+<section id="trust" class="dark">
+<p class="eyebrow">Trust, reliability and Track 2</p>
+<h2>The agent adapts. The library decides.</h2>
+<div class="trustcols">
+<div class="trustleft">
+<div class="stats">
+<div class="stat" style="--i:1"><p class="stat-v">18/18</p><p class="stat-l">reliability tests passing</p></div>
+<div class="stat" style="--i:2"><p class="stat-v">14</p><p class="stat-l">unauthorized operations blocked in tests</p></div>
+<div class="stat" style="--i:3"><p class="stat-v">0</p><p class="stat-l">raw records sent to the LLM</p></div>
+</div>
+<div class="areas">
+<div class="area" style="--i:4"><p class="area-name">Observability</p><p class="area-text">Every tool call, policy decision and check in a hash-chained log</p></div>
+<div class="area" style="--i:5"><p class="area-name">Evaluations</p><p class="area-text">Authorization, consent, leakage, prompt injection, correctness</p></div>
+<div class="area" style="--i:6"><p class="area-name">Orchestration</p><p class="area-text">LLM tool calling that pauses for approval and resumes itself</p></div>
+<div class="area" style="--i:7"><p class="area-name">Privacy</p><p class="area-text">Data stays local; deterministic, fail-closed rules; signed receipts</p></div>
+</div>
+<p class="small">Technical depth · Enterprise readiness · Product thinking</p>
+</div>
+<img class="shot" src="assets/agent-tools.png" alt="Client portal: tool calls chosen by the model. discoverResources, then requestDataExport blocked by policy, requestApproval pending, executeComputation completed, generateReport with a verified receipt." style="width:680px;height:531px">
+</div>
+<div class="closing">
+<p class="closing-line">TrustCompute: share intelligence, not private data.</p>
+<p class="closing-demo">Live demo →</p>
+</div>
+<aside>Here’s why you can trust it. The agent really is an LLM with tool calling: on the right are the tool calls it chose in a live run. It asked for the data, the library blocked it, and it adapted. But enforcement never depends on the model. Identity comes from the session, every argument is validated, and permission, consent and privacy checks run inside the tools. We test that: 18 out of 18 automated scenarios pass, including prompt injection, malformed tool calls, consent withdrawal, small cohorts and a check that no raw record ever reaches the model, the coordinator or the audit log. That covers all four focus areas: observability, evaluations, orchestration, and privacy and security. It’s technical depth you can audit, it’s ready for enterprise control, and it solves a real problem. TrustCompute: share intelligence, not private data. Let me show you live.</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="hud">← → to navigate · N for speaker notes · F for full screen</div>
+<script>
+const slides = [...document.querySelectorAll('#stage > section')];
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+const notes = document.getElementById('notes');
+function show(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('active', k === i));
+  notes.textContent = slides[i].querySelector('aside')?.textContent ?? '';
+  history.replaceState(null, '', '#' + (i + 1));
+  document.getElementById('hud').textContent = (i + 1) + ' / ' + slides.length + ' · ← → navigate · N notes · F full screen';
+}
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+}
+addEventListener('resize', fit);
+addEventListener('hashchange', () => show((parseInt(location.hash.slice(1)) || 1) - 1));
+addEventListener('keydown', (e) => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+  if (e.key === 'n' || e.key === 'N') notes.style.display = notes.style.display === 'block' ? 'none' : 'block';
+  if (e.key === 'f' || e.key === 'F') document.documentElement.requestFullscreen?.();
+});
+addEventListener('click', (e) => { if (e.target.closest('#notes')) return; show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+fit(); show(i);
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+**/.state/
+**/.data/
+services/resource-owner/workspaces/*/private-data/
+*.log
+.DS_Store
+tests/results/
