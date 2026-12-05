@@ -28,7 +28,7 @@ export function AgentTrace() {
       </div>
       <Card>
         <div className="stack-s">
-          <div className="row between wrap"><q className="objective objective-lg">{run.objective}</q><Badge tone={run.mode === 'llm' ? 'client' : 'neutral'}>{run.provider.label}</Badge></div>
+          <div className="row between wrap"><q className="objective objective-lg">{run.objective}</q><Badge tone={run.mode === 'llm' ? 'client' : 'neutral'}>{run.mode === 'llm' ? 'AI agent' : 'Deterministic workflow'}</Badge></div>
           <div className="stats-row">
             <StatTile label="Tool calls" value={run.toolCalls.length} sub={`${blocked.length} blocked by the library`} />
             <StatTile label="Model turns" value={run.usage.llmCalls} sub={run.mode === 'llm' ? 'bounded at 14' : 'no LLM used'} />

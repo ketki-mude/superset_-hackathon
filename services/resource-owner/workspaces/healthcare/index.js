@@ -75,7 +75,7 @@ export function load({ dataDir = DATA_DIR } = {}) {
         datasetId: 'ds-aldermoor-cohort',
         algorithmIds: ['bmi-glucose-correlation', 'glucose-by-age-group'],
         domain: 'healthcare',
-        status: 'draft',
+        status: 'published',
         listing: {
           title: 'BMI and Glucose Correlation Study',
           summary: 'How body-mass index relates to fasting glucose across 1,000 adults, with a validated, reusable correlation algorithm.',

@@ -65,6 +65,8 @@ export const api = {
     startAgent: (objective: string, mode?: 'deterministic') => request<AgentRun>('POST', `${API}/agent`, { token: tok('client'), body: { objective, mode } }),
     run: (id: string) => request<AgentRun>('GET', `${API}/agent/runs/${id}`, { token: tok('client') }),
     rerun: (jobId: string, cohortFilter?: Job['cohortFilter']) => request<Job>('POST', `${API}/compute`, { token: tok('client'), body: { jobId, cohortFilter } }),
+    requestAccess: (body: { resourceId: string; purpose: string; objective: string; items: { operation: string; algorithmId?: string }[] }) => request<AccessRequest>('POST', `${API}/requests`, { token: tok('client'), body }),
+    compute: (body: { resourceId: string; algorithmId: string; purpose: string }) => request<Job>('POST', `${API}/compute`, { token: tok('client'), body }),
     requestExport: (resourceId: string, purpose: string) => request<{ blocked: boolean; decision: { decision: string; reason: string }; alternative: { description: string } | null }>('POST', `${API}/exports`, { token: tok('client'), body: { resourceId, purpose } }),
   },
 
