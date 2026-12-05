@@ -145,7 +145,7 @@ export function createCoordinator({ dbFile = ':memory:', nodeUrls, nodeSecret, s
   // Requests and approvals
   app.post('/api/requests', auth('client'), wrap((req) => {
     const b = req.body ?? {};
-    return tc.requestAccess({ clientId: req.actor.id, resourceId: b.resourceId, purpose: b.purpose, objective: String(b.objective ?? ''), items: b.items, durationDays: b.durationDays, attributes: b.attributes ?? [] });
+    return tc.requestAccess({ clientId: req.actor.id, resourceId: b.resourceId, purpose: b.purpose, objective: String(b.objective ?? ''), items: b.items, durationDays: b.durationDays, attributes: b.attributes ?? [], runId: b.runId ?? null });
   }));
   app.get('/api/requests', auth(), (req, res) => res.json({ requests: req.actor.kind === 'owner' ? tc.listRequests({ ownerId: req.actor.id }) : tc.listRequests({ clientId: req.actor.id }) }));
   app.patch('/api/requests/:id', auth('owner'), wrap((req) => {
@@ -161,13 +161,18 @@ export function createCoordinator({ dbFile = ':memory:', nodeUrls, nodeSecret, s
     let resourceId = b.resourceId;
     let algorithmId = b.algorithmId;
     let purpose = b.purpose;
+    let runId = b.runId ?? null;
+    let requestId = b.requestId ?? null;
     if (b.jobId) {
+      // A re-run belongs to the same agent run and request as the job it repeats.
       const prev = tc.getJob(b.jobId);
       if (!prev || prev.clientId !== req.actor.id) throw new TrustComputeError('not_found', 'Unknown job.', 404);
       ({ resourceId, purpose } = prev);
       algorithmId = prev.algorithm.id;
+      runId ??= prev.runId ?? null;
+      requestId ??= prev.requestId ?? null;
     }
-    const promise = tc.compute({ clientId: req.actor.id, resourceId, algorithmId, purpose, parameters: b.parameters ?? {}, cohortFilter: b.cohortFilter ?? null, requestId: b.requestId ?? null, runId: b.runId ?? null });
+    const promise = tc.compute({ clientId: req.actor.id, resourceId, algorithmId, purpose, parameters: b.parameters ?? {}, cohortFilter: b.cohortFilter ?? null, requestId, runId });
     if (b.wait) return promise;
     const id = `JOB-${String(tc.counters.JOB).padStart(4, '0')}`;
     promise.catch(() => {});

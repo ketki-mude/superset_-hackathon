@@ -60,9 +60,9 @@ export function Header({ route, onGuide, progress }: { route: Route; onGuide: ()
           ))}
         </nav>
         <div className="topbar-right">
-          <span className={cx('conn', connected && !backendError ? 'conn-on' : 'conn-off')} title={health ? `Coordinator · library ${health.libraryVersion} · agent: ${health.agent.label}` : backendError ?? ''}>
+          <span className={cx('conn', connected && !backendError ? 'conn-on' : 'conn-off')} title={health ? `Coordinator · library ${health.libraryVersion} · agent: ${health.agent.mode === 'llm' ? 'AI agent' : 'no LLM'}` : backendError ?? ''}>
             <i />
-            {backendError ? 'Services offline' : connected ? `Live · ${health?.agent.mode === 'llm' ? health.agent.label : 'no LLM'}` : 'Connecting…'}
+            {backendError ? 'Services offline' : connected ? 'Live' : 'Connecting…'}
           </span>
           <Button size="sm" variant="secondary" icon={<ListChecks size={16} />} onClick={onGuide}>
             Demo guide {progress ? `${progress.completed}/${progress.total}` : ''}

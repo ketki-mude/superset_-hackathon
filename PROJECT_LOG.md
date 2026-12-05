@@ -175,3 +175,10 @@ Deck: `presentation/TrustCompute-pitch.html`, a single offline-friendly file. Op
 - Owner node and coordinator share one machine in the demo; run them on separate hosts for a real pilot.
 - The narrow-cohort and export attempts are buttons, not agent-initiated, to keep the demo fast.
 - Code is on GitHub; `.env`, generated private data and runtime state are gitignored.
+
+## 14. UI redesign (from the “TrustCompute UI-project” design)
+
+- New default screens, one job each: **Requester** (ask + what the agent did + safe option), **Data owner** (allow/deny with recommendations, download always blocked, patient consent), **Results** (chart, privacy checks, download, re-run), **Proof** (timeline, counts, signed receipt, evaluations). **Developers** unchanged.
+- The demo guide is now six steps (top right, “Demo step N of 6”).
+- The demo study is published by default, so the flow starts at the Requester screen.
+- The detailed views are still available: `#/trust/trace` (agent trace), `#/trust/activity` (audit log), `#/owner/consent`, `#/owner/permissions`.

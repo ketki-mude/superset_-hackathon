@@ -31,12 +31,11 @@ export function ClientPortal() {
   const ws = useApi(() => api.client.workspace(), []);
   const [selected, setSelected] = useState<string | null>(null);
   const run = ws.data?.runs.find((r) => r.id === selected) ?? ws.data?.runs[0] ?? null;
-  const agentLabel = health?.agent.label ?? 'Agent';
 
   return (
     <>
       <PersonaBar actor={client} role="Researcher B · client" tone="client">
-        <span className="persona-note"><Bot size={14} /> {health?.agent.mode === 'llm' ? <>Agent powered by <strong>{agentLabel}</strong> with tool calling</> : <><strong>Deterministic workflow (no LLM configured)</strong>: same tools, fixed order</>}</span>
+        <span className="persona-note"><Bot size={14} /> {health?.agent.mode === 'llm' ? <>AI agent with tool calling</> : <><strong>Deterministic workflow (no LLM configured)</strong>: same tools, fixed order</>}</span>
       </PersonaBar>
       <main className="page">
         <ObjectiveBox onStarted={(id) => { setSelected(id); ws.refresh(); }} />
@@ -134,7 +133,7 @@ function RunView({ run: initial, requests }: { run: AgentRun; requests: AccessRe
           <div className="stack">
             <Card title="Run">
               <div className="stack-s small">
-                <div className="row between">{runStatus(run.status)}<Badge tone={run.mode === 'llm' ? 'client' : 'neutral'}>{run.provider.label}</Badge></div>
+                <div className="row between">{runStatus(run.status)}<Badge tone={run.mode === 'llm' ? 'client' : 'neutral'}>{run.mode === 'llm' ? 'AI agent' : 'Deterministic workflow'}</Badge></div>
                 <div className="kv-inline"><span>Tool calls</span><strong>{run.toolCalls.length}</strong></div>
                 <div className="kv-inline"><span>Model turns</span><strong>{run.usage.llmCalls}</strong></div>
                 <div className="kv-inline"><span>Tokens (in / out)</span><strong>{num(run.usage.inputTokens)} / {num(run.usage.outputTokens)}</strong></div>
