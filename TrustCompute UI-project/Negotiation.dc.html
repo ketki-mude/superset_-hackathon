@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TrustCompute access negotiation</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5F69}a:hover{color:#08474F}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F3F5F7; color: #111A24; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #DCE1E7">
+    <div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #111A24; min-height: 44px">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="23" rx="6" stroke="{{accent}}" stroke-width="2.5"></rect><rect x="8" y="8" width="10" height="10" rx="2.5" fill="{{accent}}"></rect></svg>
+        <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">TrustCompute</span>
+      </a>
+      <nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap">
+        <a href="Main.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; background: #EAEEF2; color: #111A24; font-weight: 600; font-size: 14px; text-decoration: none">Runs</a>
+        <a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #4A5565; font-weight: 500; font-size: 14px; text-decoration: none">Resources</a>
+        <a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #4A5565; font-weight: 500; font-size: 14px; text-decoration: none">Approvals</a>
+        <a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #4A5565; font-weight: 500; font-size: 14px; text-decoration: none">Receipts</a>
+      </nav>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="font-size: 13px; color: #4A5565; padding: 6px 12px; border: 1px solid #DCE1E7; border-radius: 999px">Researcher view</span>
+      <span title="Dr. Maya Rao" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #111A24; color: #FFFFFF; font-size: 13px; font-weight: 600">MR</span>
+    </div>
+  </header>
+
+  <main style="max-width: 1360px; margin: 0 auto; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <nav aria-label="Breadcrumb" style="display: flex; gap: 8px; font-size: 13px; color: #4A5565; flex-wrap: wrap">
+        <a href="Main.dc.html" style="color: #4A5565">Run 0142</a>
+        <span aria-hidden="true">/</span>
+        <span style="color: #111A24; font-weight: 500">Access negotiation</span>
+      </nav>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; text-wrap: pretty">Raw access was denied. Here's what the agent can do instead.</h1>
+    </div>
+
+    <section aria-label="Why access was denied" style="display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; padding: 16px 20px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 12px">
+      <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #FBEAED; color: #A3243B; font-size: 12px; font-weight: 600">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="#A3243B" stroke-width="1.8"></rect><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="#A3243B" stroke-width="1.8"></path></svg>
+        Denied
+      </span>
+      <p style="margin: 0; flex: 1 1 520px; text-wrap: pretty"><strong style="font-weight: 600">Northgate Hospital, policy HF-RES-02:</strong> patient-level records never leave the hospital. Aggregate research results are allowed if every group has at least 20 patients.</p>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+      <section aria-labelledby="alt-heading" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <h2 id="alt-heading" style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px; font-weight: 600">Permitted alternatives, ranked by the agent</h2>
+
+        <article style="display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #FFFFFF; border: 2px solid {{accent}}; border-radius: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+            <div style="display: flex; gap: 12px; align-items: flex-start; min-width: 0">
+              <span style="display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; background: {{accent}}; color: #FFFFFF; font-weight: 700; font-family: 'Space Grotesk', Inter, sans-serif">A</span>
+              <div style="min-width: 0">
+                <h3 style="margin: 0; font-size: 17px; font-weight: 600">Run the readmission model inside Northgate</h3>
+                <p style="margin: 2px 0 0; font-size: 13px; color: #4A5565">Eastbrook's model executes on Northgate's own infrastructure.</p>
+              </div>
+            </div>
+            <span style="padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, {{accent}} 12%, #FFFFFF); color: {{accent}}; font-size: 12px; font-weight: 700">Recommended</span>
+          </div>
+          <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px 20px; margin: 0">
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">What leaves the hospital</dt><dd style="margin: 2px 0 0">Readmission rates for 4 age bands</dd></div>
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">Policy fit</dt><dd style="margin: 2px 0 0">Allowed under HF-RES-02</dd></div>
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">Needs</dt><dd style="margin: 2px 0 0">One approval from Northgate</dd></div>
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">Tradeoff</dt><dd style="margin: 2px 0 0">No patient-level detail</dd></div>
+          </dl>
+        </article>
+
+        <article style="display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 12px">
+          <div style="display: flex; gap: 12px; align-items: flex-start">
+            <span style="display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; background: #EAEEF2; color: #3A4350; font-weight: 700; font-family: 'Space Grotesk', Inter, sans-serif">B</span>
+            <div style="min-width: 0">
+              <h3 style="margin: 0; font-size: 17px; font-weight: 600">Use Lakeshore's registry only</h3>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #4A5565">Skip Northgate and run on the dataset that is already allowed.</p>
+            </div>
+          </div>
+          <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px 20px; margin: 0">
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">What leaves the hospital</dt><dd style="margin: 2px 0 0">Aggregates from one site</dd></div>
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">Policy fit</dt><dd style="margin: 2px 0 0">Already allowed</dd></div>
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">Needs</dt><dd style="margin: 2px 0 0">Nothing</dd></div>
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">Tradeoff</dt><dd style="margin: 2px 0 0">Smaller sample, one hospital</dd></div>
+          </dl>
+        </article>
+
+        <article style="display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 12px">
+          <div style="display: flex; gap: 12px; align-items: flex-start">
+            <span style="display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; background: #EAEEF2; color: #3A4350; font-weight: 700; font-family: 'Space Grotesk', Inter, sans-serif">C</span>
+            <div style="min-width: 0">
+              <h3 style="margin: 0; font-size: 17px; font-weight: 600">Request a de-identified extract</h3>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #4A5565">Ask Northgate for row-level data with identifiers removed.</p>
+            </div>
+          </div>
+          <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px 20px; margin: 0">
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">What leaves the hospital</dt><dd style="margin: 2px 0 0">De-identified patient rows</dd></div>
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">Policy fit</dt><dd style="margin: 2px 0 0">Outside HF-RES-02</dd></div>
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">Needs</dt><dd style="margin: 2px 0 0">A new data-sharing agreement</dd></div>
+            <div><dt style="font-size: 12px; color: #4A5565; font-weight: 600">Tradeoff</dt><dd style="margin: 2px 0 0">Slow, and more re-identification risk</dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <aside aria-labelledby="send-heading" style="flex: 1 1 320px; max-width: 400px; display: flex; flex-direction: column; gap: 16px; padding: 20px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 12px; box-sizing: border-box">
+        <h2 id="send-heading" style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px; font-weight: 600">Why the agent picked A</h2>
+        <p style="margin: 0; color: #3A4350; text-wrap: pretty">It answers the objective with both hospitals' data, fits Northgate's existing policy, and needs only one approval. No patient record moves.</p>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 10px; background: #F3F5F7">
+          <p style="margin: 0; font-size: 12px; font-weight: 600; color: #4A5565">Northgate will be asked to approve</p>
+          <p style="margin: 0; font-size: 14px">Run <strong style="font-weight: 600">Readmission risk model v2</strong> on <strong style="font-weight: 600">Heart failure admissions</strong>, returning rates for 4 age bands, with groups under 20 suppressed.</p>
+        </div>
+        <a href="OwnerApproval.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 8px; background: {{accent}}; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">
+          Send approval request for A
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; border: 1px solid #C9D1DA; color: #111A24; font-weight: 500; font-size: 14px; text-decoration: none">Back to run</a>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0B6E79","options":["#0B6E79","#2F4FB0","#3F3D9E","#0F6B4F"]},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#0B6E79' };
+  }
+}
+</script>
+</body>
+</html>

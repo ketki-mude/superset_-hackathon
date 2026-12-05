@@ -37,7 +37,35 @@ export function agentSteps(run: AgentRun, requests: AccessRequest[], jobs: Job[]
     }
     if (t.name === 'generateReport' && t.ok && r.status === 'completed') put({ key: 'report', kind: 'ok', title: 'Results checked and ready', detail: 'Privacy checks passed before anything left.' });
   }
+  // Access the client requested from the screen, after reviewing the study.
+  for (const req of requests.filter((q) => q.runId === run.id)) {
+    const pending = req.items.some((i) => i.status === 'pending');
+    const rejected = req.items.some((i) => i.status === 'rejected');
+    put({ key: 'approval', kind: pending ? 'waiting' : rejected ? 'blocked' : 'ok', title: pending ? `You asked ${ownerShort} for access` : rejected ? `${ownerShort} declined part of the request` : `${ownerShort} approved your request`, detail: pending ? 'Waiting for their decision. This page updates on its own.' : req.items.map((i) => `${friendlyOp(i.operation)}: ${i.status === 'approved' ? 'allowed' : i.status}`).join(' · ') });
+  }
+  for (const job of jobs.filter((j) => j.runId === run.id && !j.cohortFilter).slice(0, 1)) {
+    if (job.status === 'completed') put({ key: 'ran', kind: 'shield', title: `Ran inside ${ownerShort}`, detail: `${job.cohort?.included} consented records analysed. None were shared.` });
+    else if (job.status === 'awaiting_approval') put({ key: 'ran', kind: 'waiting', title: `Ready to run inside ${ownerShort}`, detail: 'Starts automatically once approved.' });
+    else if (job.status === 'running' || job.status === 'queued') put({ key: 'ran', kind: 'working', title: `Running inside ${ownerShort}`, detail: 'Checking consent and computing.' });
+    else put({ key: 'ran', kind: 'blocked', title: 'Computation blocked', detail: job.blockedReason ?? '' });
+  }
   return [...steps.values()];
+}
+
+/** The algorithm the agent settled on, from its tool calls. */
+export function algorithmOf(run: AgentRun): string | null {
+  for (const t of [...run.toolCalls].reverse()) {
+    const a = t.args as { algorithmId?: string; operations?: { algorithmId?: string }[] };
+    if (a?.algorithmId) return a.algorithmId;
+    const op = a?.operations?.find((o) => o.algorithmId);
+    if (op?.algorithmId) return op.algorithmId;
+  }
+  const d = run.toolCalls.find((t) => t.name === 'discoverResources' && t.ok);
+  return ((res(d ?? ({} as ToolCall)).resources as { algorithms: { algorithmId: string }[] }[])?.[0]?.algorithms?.[0]?.algorithmId) ?? null;
+}
+
+export function needsApprovalOf(run: AgentRun): boolean {
+  return run.toolCalls.some((t) => t.name === 'checkPermissions' && (res(t).decisions as { operation: string; decision: string }[] | undefined)?.some((d) => d.operation === 'compute' && d.decision === 'approval_required'));
 }
 
 export function alternativeOf(run: AgentRun) {

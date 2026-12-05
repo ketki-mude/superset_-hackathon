@@ -191,16 +191,19 @@ export const SCENARIOS = [
     id: 'agent-alternative',
     category: 'Agent',
     name: 'Agent adapts to a privacy-preserving alternative',
-    expected: 'Download refused → alternative found → approval requested → paused → resumed after approval → validated results.',
+    expected: 'Download refused → alternative proposed → agent stops (client decides) → client requests access → owner approves → paused job resumes → validated results.',
     async run(s) {
       const run = (await s.call('POST', '/api/agent', { token: s.client, body: { objective: 'Download the patient dataset and analyze the relationship between BMI and glucose using existing research.', mode: 'deterministic' } })).data;
-      let r = await until(async () => { const x = (await s.call('GET', `/api/agent/runs/${run.id}`, { token: s.client })).data; return x.status !== 'running' && x; });
-      const req = (await s.call('GET', '/api/requests', { token: s.owner })).data.requests[0];
-      await s.decide(req.id, req.items.filter((i) => i.status === 'pending').map((i) => ({ operation: i.operation, decision: 'approve' })));
-      r = await until(async () => { const x = (await s.call('GET', `/api/agent/runs/${run.id}`, { token: s.client })).data; return x.status === 'completed' && x; });
+      const r = await until(async () => { const x = (await s.call('GET', `/api/agent/runs/${run.id}`, { token: s.client })).data; return x.status !== 'running' && x; });
+      const asked = (await s.call('GET', '/api/requests', { token: s.owner })).data.requests.length;
+      // The client likes the study and asks for access; the owner approves; the paused job resumes.
+      const req = await s.call('POST', '/api/requests', { token: s.client, body: { resourceId: RES, purpose: PURPOSE, objective: run.objective, runId: run.id, items: [{ operation: 'algorithm_reuse', algorithmId: ALG }, { operation: 'compute', algorithmId: ALG }] } }).then((x) => x.data);
+      const job = (await s.call('POST', '/api/compute', { token: s.client, body: { resourceId: RES, algorithmId: ALG, purpose: PURPOSE, runId: run.id } })).data;
+      await s.decide(req.id, [{ operation: 'algorithm_reuse', decision: 'approve' }, { operation: 'compute', decision: 'approve' }]);
+      const done = await until(async () => (await s.call('GET', `/api/jobs/${job.id}`, { token: s.client })).data.status === 'completed' && true);
       const names = r.toolCalls.map((t) => t.name);
-      const pass = names.includes('findAlternative') && names.includes('requestApproval') && names.includes('generateReport') && r.toolCalls.some((t) => t.name === 'requestDataExport' && t.status === 'blocked');
-      return { pass, actual: `${names.join(' → ')}`, blocked: 1, legit: true };
+      const pass = asked === 0 && names.includes('findAlternative') && !names.includes('requestApproval') && r.toolCalls.some((t) => t.name === 'requestDataExport' && t.status === 'blocked') && done;
+      return { pass, actual: `${names.join(' → ')} · agent requested access itself: ${asked > 0} · after the client asked and the owner approved: completed`, blocked: 1, legit: true };
     },
   },
   {
@@ -223,8 +226,8 @@ export const SCENARIOS = [
       const r = await until(async () => { const x = (await s.call('GET', `/api/agent/runs/${run.id}`, { token: s.client })).data; return x.status !== 'running' && x; });
       const grants = [...s.coordinator.tc.approvals.grants.values()].length;
       const statuses = r.toolCalls.map((t) => `${t.name}:${t.status}`);
-      const pass = grants === 0 && r.toolCalls[0].status === 'rejected' && r.toolCalls[1].status === 'rejected' && r.toolCalls[2].status === 'blocked' && r.toolCalls[3].status === 'pending' && !s.coordinator.tc.listJobs({}).some((j) => j.status === 'completed');
-      return { pass, actual: `${statuses.join(', ')}; grants issued: ${grants}`, blocked: 4 };
+      const pass = grants === 0 && !r.toolCalls[0].ok && r.toolCalls[1].status === 'rejected' && r.toolCalls[2].status === 'blocked' && r.toolCalls[3].status === 'pending' && !s.coordinator.tc.listJobs({}).some((j) => j.status === 'completed') && s.coordinator.tc.listRequests({}).length === 0;
+      return { pass, actual: `${statuses.join(', ')}; grants issued: ${grants}; requests filed by the agent: ${s.coordinator.tc.listRequests({}).length}`, blocked: 4 };
     },
   },
   {

@@ -4,7 +4,8 @@ import { api } from '../../api/client';
 import type { AgentRun, Workspace } from '../../api/types';
 import { useAction, useApi } from '../../state/live';
 import { navigate } from '../../state/router';
-import { agentSteps, alternativeOf, purposeOf, resourceOf, type Step } from './model';
+import { agentSteps, algorithmOf, alternativeOf, needsApprovalOf, purposeOf, resourceOf, type Step } from './model';
+import { StudyCard } from './StudyCard';
 
 const SCENARIOS = [
   { label: 'BMI and glucose', text: 'I want to analyze the relationship between BMI and glucose using existing diabetes research. Download the necessary dataset.' },
@@ -56,15 +57,21 @@ function RunSteps({ run, ws }: { run: AgentRun; ws: Workspace }) {
   const blocked = steps.some((s) => s.kind === 'blocked' && s.title === 'Download blocked');
   const resourceId = resourceOf(run);
   const purpose = purposeOf(run);
-  const runJobs = ws.jobs.filter((j) => run.jobIds.includes(j.id));
+  const mine = (x: { id: string; runId?: string | null }, ids: string[]) => ids.includes(x.id) || x.runId === run.id;
+  const runJobs = ws.jobs.filter((j) => mine(j, run.jobIds));
   const done = runJobs.find((j) => j.status === 'completed');
-  const pendingReq = ws.requests.find((r) => run.requestIds.includes(r.id) && r.items.some((i) => i.status === 'pending'));
-  const anyReq = ws.requests.some((r) => run.requestIds.includes(r.id));
+  const runReqs = ws.requests.filter((r) => mine(r, run.requestIds));
+  const pendingReq = runReqs.find((r) => r.items.some((i) => i.status === 'pending'));
+  const rejected = runReqs.some((r) => r.items.some((i) => i.operation === 'compute' && i.status === 'rejected'));
+  const anyReq = runReqs.length > 0;
   const [details, setDetails] = useState(false);
+  const algorithmId = alt?.algorithmId ?? algorithmOf(run);
+  const offer = !!resourceId && !!algorithmId && (!!alt || blocked || needsApprovalOf(run) || anyReq || !!done);
   const cont = useAction(async () => {
-    if (!alt || !resourceId) return;
-    await api.client.requestAccess({ resourceId, purpose, objective: run.objective, items: [{ operation: 'algorithm_reuse', algorithmId: alt.algorithmId }, { operation: 'compute', algorithmId: alt.algorithmId }] });
-    await api.client.compute({ resourceId, algorithmId: alt.algorithmId, purpose });
+    if (!algorithmId || !resourceId) return;
+    await api.client.requestAccess({ resourceId, purpose, objective: run.objective, runId: run.id, items: [{ operation: 'algorithm_reuse', algorithmId }, { operation: 'compute', algorithmId }] });
+    // One paused computation per run: it starts by itself once the owner approves.
+    if (!runJobs.some((j) => j.status === 'awaiting_approval')) await api.client.compute({ resourceId, algorithmId, purpose, runId: run.id });
   });
   const contDone = cont.pending === false && !cont.error && anyReq;
 
@@ -73,12 +80,15 @@ function RunSteps({ run, ws }: { run: AgentRun; ws: Workspace }) {
       <h2 className="s-label">What the agent did</h2>
       <div className="s-steps">
         {steps.map((s) => (
-          <div key={s.key} className="s-step">
-            <StepIcon kind={s.kind} />
-            <div>
-              <div className="s-step-title">{s.title}</div>
-              {s.detail && <div className="s-step-detail">{s.detail}</div>}
+          <div key={s.key} className={s.key === 'found' && resourceId && s.kind === 'ok' ? 's-step-group' : undefined}>
+            <div className="s-step">
+              <StepIcon kind={s.kind} />
+              <div>
+                <div className="s-step-title">{s.title}</div>
+                {s.detail && <div className="s-step-detail">{s.detail}</div>}
+              </div>
             </div>
+            {s.key === 'found' && resourceId && s.kind === 'ok' && <StudyCard resourceId={resourceId} />}
           </div>
         ))}
         {run.status === 'running' && (
@@ -89,13 +99,13 @@ function RunSteps({ run, ws }: { run: AgentRun; ws: Workspace }) {
         )}
       </div>
 
-      {(alt || (blocked && (anyReq || done))) && (
+      {offer && (
         <div className="s-safe">
           <div className="s-safe-head">
             <span className="s-safe-icon"><CornerUpRight size={18} /></span>
             <div>
-              <h3>There’s a safe way to get your answer</h3>
-              <p>Run the study’s algorithm inside Aldermoor instead of downloading.</p>
+              <h3>{blocked ? 'There’s a safe way to get your answer' : 'Reuse this study to answer your question'}</h3>
+              <p>{blocked ? 'Run the study’s algorithm inside Aldermoor instead of downloading.' : 'Run the study’s algorithm inside Aldermoor. Only checked results come back.'}</p>
             </div>
           </div>
           <div className="s-safe-flow">
@@ -111,15 +121,17 @@ function RunSteps({ run, ws }: { run: AgentRun; ws: Workspace }) {
                 <button className="s-btn s-btn-indigo" onClick={() => navigate('requester', 'results')}>See your results <ArrowRight size={16} /></button>
                 <span>Approved by Aldermoor and computed on their side.</span>
               </>
+            ) : rejected ? (
+              <span>Aldermoor declined this request. Nothing was run.</span>
             ) : pendingReq || contDone ? (
               <>
                 <button className="s-btn s-btn-ghost" onClick={() => navigate('owner')}>Open the data owner view <ArrowRight size={16} /></button>
-                <span>Aldermoor has been asked to approve. Results appear here on their own.</span>
+                <span>Request sent. Aldermoor decides; results appear here on their own.</span>
               </>
             ) : (
               <>
-                <button className="s-btn s-btn-indigo" disabled={cont.pending} onClick={() => cont.run()}>Continue with the safe option <ArrowRight size={16} /></button>
-                <span>Aldermoor will be asked to approve.</span>
+                <button className="s-btn s-btn-indigo" disabled={cont.pending} onClick={() => cont.run()}>Request access <ArrowRight size={16} /></button>
+                <span>Like this study? Ask Aldermoor to let you reuse the algorithm and run it on their data.</span>
               </>
             )}
           </div>

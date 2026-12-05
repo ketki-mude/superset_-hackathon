@@ -23,8 +23,9 @@ export function ProofPage({ tab }: { tab: string }) {
   const data = ws.data;
   const jobs = data?.jobs ?? [];
   const job = jobs.find((j) => j.status === 'completed' && !j.cohortFilter) ?? jobs[0] ?? null;
-  const run = data?.runs.find((r) => job && r.jobIds.includes(job.id)) ?? data?.runs[0] ?? null;
-  const jobIds = [...new Set([...(run?.jobIds ?? []), ...jobs.filter((j) => !j.runId).map((j) => j.id)])];
+  const runs = data?.runs ?? [];
+  const run = runs.find((r) => job && (r.jobIds.includes(job.id) || job.runId === r.id)) ?? runs.find((r) => jobs.some((j) => j.runId === r.id)) ?? runs[0] ?? null;
+  const jobIds = [...new Set([...(run?.jobIds ?? []), ...jobs.filter((j) => run && j.runId === run.id).map((j) => j.id)])];
   const steps = proofTimeline(events, run, jobIds);
   const blocked = (run?.toolCalls.filter((t) => t.status === 'blocked').length ?? 0) + jobs.filter((j) => j.status === 'blocked').length;
   const failed = job?.privacyChecks?.filter((c) => c.result === 'failed').length ?? 0;

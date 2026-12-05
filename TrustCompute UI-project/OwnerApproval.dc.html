@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TrustCompute owner approval</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5F69}a:hover{color:#08474F}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F3F5F7; color: #111A24; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 32px; background: #111A24; color: #FFFFFF">
+    <div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; min-height: 44px">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="23" rx="6" stroke="#FFFFFF" stroke-width="2.5"></rect><rect x="8" y="8" width="10" height="10" rx="2.5" fill="#FFFFFF"></rect></svg>
+        <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">TrustCompute</span>
+      </a>
+      <nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap">
+        <a href="OwnerApproval.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; background: #2A3542; color: #FFFFFF; font-weight: 600; font-size: 14px; text-decoration: none">Requests</a>
+        <a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #C9D1DA; font-weight: 500; font-size: 14px; text-decoration: none">Datasets</a>
+        <a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #C9D1DA; font-weight: 500; font-size: 14px; text-decoration: none">Policies</a>
+        <a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #C9D1DA; font-weight: 500; font-size: 14px; text-decoration: none">Audit log</a>
+      </nav>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="font-size: 13px; color: #FFFFFF; padding: 6px 12px; border: 1px solid #4A5565; border-radius: 999px">Data owner view: Northgate Hospital</span>
+      <span title="Jordan Kim, Data office" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; color: #111A24; font-size: 13px; font-weight: 600">JK</span>
+    </div>
+  </header>
+
+  <main style="max-width: 1360px; margin: 0 auto; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <nav aria-label="Breadcrumb" style="display: flex; gap: 8px; font-size: 13px; color: #4A5565; flex-wrap: wrap">
+        <a href="#" style="color: #4A5565">Requests</a>
+        <span aria-hidden="true">/</span>
+        <span style="color: #111A24; font-weight: 500">From Cardiology Research Lab</span>
+      </nav>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">Approve this computation?</h1>
+    </div>
+
+    <section aria-label="Request summary" style="display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 12px">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+        <span style="font-weight: 600">Cardiology Research Lab</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, {{accent}} 12%, #FFFFFF); color: {{accent}}; font-size: 12px; font-weight: 700">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3 3L13 4.5" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Verified credential
+        </span>
+        <span style="font-size: 13px; color: #4A5565">Requested by their TrustCompute agent for Run 0142</span>
+      </div>
+      <p style="margin: 0; font-size: 18px; line-height: 1.45; text-wrap: pretty">Run <strong style="font-weight: 600">Readmission risk model v2</strong> (Eastbrook University) on your <strong style="font-weight: 600">Heart failure admissions</strong> dataset, inside Northgate's environment.</p>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+      <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+        <section aria-labelledby="leaves-heading" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 12px">
+            <h2 id="leaves-heading" style="margin: 0; font-size: 13px; font-weight: 600; color: #4A5565">What leaves Northgate</h2>
+            <p style="margin: 0; font-size: 16px; font-weight: 600">Readmission rates for 4 age bands</p>
+            <p style="margin: 0; font-size: 13px; color: #4A5565">Any band under 20 patients is suppressed.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 12px">
+            <h3 style="margin: 0; font-size: 13px; font-weight: 600; color: #4A5565">What never leaves</h3>
+            <p style="margin: 0; font-size: 16px; font-weight: 600">Patient rows, identifiers, raw dates</p>
+            <p style="margin: 0; font-size: 13px; color: #4A5565">The researcher never sees the dataset itself.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="checks-heading" style="padding: 20px 22px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px">
+            <h2 id="checks-heading" style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px; font-weight: 600">Automated checks</h2>
+            <span style="font-size: 13px; color: {{accent}}; font-weight: 600">5 of 5 passed</span>
+          </div>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+            <li style="display: grid; grid-template-columns: 22px minmax(0, 180px) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid #EAEEF2">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" role="img" aria-label="Passed"><path d="M3 8.3l3 3L13 4.5" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-weight: 600">Requester</span>
+              <span style="color: #3A4350">Verified research institution, data-use agreement on file</span>
+            </li>
+            <li style="display: grid; grid-template-columns: 22px minmax(0, 180px) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid #EAEEF2">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" role="img" aria-label="Passed"><path d="M3 8.3l3 3L13 4.5" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-weight: 600">Purpose</span>
+              <span style="color: #3A4350">Matches policy HF-RES-02: research aggregates</span>
+            </li>
+            <li style="display: grid; grid-template-columns: 22px minmax(0, 180px) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid #EAEEF2">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" role="img" aria-label="Passed"><path d="M3 8.3l3 3L13 4.5" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-weight: 600">Patient consent</span>
+              <span style="color: #3A4350">Patients who opted out of research are excluded</span>
+            </li>
+            <li style="display: grid; grid-template-columns: 22px minmax(0, 180px) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid #EAEEF2">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" role="img" aria-label="Passed"><path d="M3 8.3l3 3L13 4.5" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-weight: 600">Algorithm</span>
+              <span style="color: #3A4350">On Northgate's approved list, runs without network access</span>
+            </li>
+            <li style="display: grid; grid-template-columns: 22px minmax(0, 180px) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid #EAEEF2">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" role="img" aria-label="Passed"><path d="M3 8.3l3 3L13 4.5" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-weight: 600">Output rule</span>
+              <span style="color: #3A4350">Aggregates only, minimum group size 20</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <aside style="flex: 1 1 320px; max-width: 400px; display: flex; flex-direction: column; gap: 20px">
+        <section aria-labelledby="decide-heading" style="display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 12px">
+          <h2 id="decide-heading" style="margin: 0 0 4px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px; font-weight: 600">Your decision</h2>
+          <a href="Results.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 8px; background: {{accent}}; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">Approve</a>
+          <button type="button" style="min-height: 44px; border-radius: 8px; border: 1px solid #C9D1DA; background: #FFFFFF; color: #111A24; font: inherit; font-weight: 500; font-size: 14px; cursor: pointer">Approve with conditions</button>
+          <button type="button" style="min-height: 44px; border-radius: 8px; border: 1px solid #E3B4BD; background: #FFFFFF; color: #A3243B; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer">Deny</button>
+          <p style="margin: 4px 0 0; font-size: 12px; color: #4A5565">Your decision is signed and added to both parties' audit trails.</p>
+        </section>
+
+        <section aria-labelledby="recent-heading" style="display: flex; flex-direction: column; gap: 4px; padding: 20px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 12px">
+          <h2 id="recent-heading" style="margin: 0 0 8px; font-size: 15px; font-weight: 600">Recent decisions</h2>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid #EAEEF2">
+            <span style="font-size: 12px; font-weight: 700; color: {{accent}}">Approved</span>
+            <span style="font-size: 14px">Oncology Lab, survival summary by stage</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid #EAEEF2">
+            <span style="font-size: 12px; font-weight: 700; color: #8A4108">Approved with conditions</span>
+            <span style="font-size: 14px">Pharmacy study, minimum group raised to 50</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid #EAEEF2">
+            <span style="font-size: 12px; font-weight: 700; color: #A3243B">Denied</span>
+            <span style="font-size: 14px">Raw record export, outside policy</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0B6E79","options":["#0B6E79","#2F4FB0","#3F3D9E","#0F6B4F"]},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#0B6E79' };
+  }
+}
+</script>
+</body>
+</html>
