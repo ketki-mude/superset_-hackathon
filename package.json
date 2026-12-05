@@ -1,0 +1,23 @@
+{
+  "name": "trustcompute",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TrustCompute: bring computation to data, not data to computation. Reusable library, owner and coordination services, AI agent and web app (super{set} hackathon, Track 2).",
+  "workspaces": [
+    "packages/core",
+    "services/resource-owner",
+    "services/coordinator",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test tests/evaluations.test.js",
+    "eval": "node tests/run-evaluations.js",
+    "seed": "node services/resource-owner/workspaces/healthcare/seed.js",
+    "build": "npm run build --workspace frontend"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "type": "module"
+}
