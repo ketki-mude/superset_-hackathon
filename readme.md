@@ -4,6 +4,8 @@
 
 super{set} Hackathon · Track 2: Reliability in Privacy Agents
 
+🎬 **[Watch the 2-minute demo video](https://drive.google.com/drive/folders/1FdosmIfyAlcezWwdK1lbIQOG7q1gDEgm?usp=sharing)**
+
 ---
 
 ## Problem statement
